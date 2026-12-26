@@ -1,0 +1,25 @@
+[package]
+name = "unifymem-memory"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Global memory, hybrid SQLite FTS5 + vector search, secret redaction, distillation, and MCP server for UnifyMem"
+
+[[bin]]
+name = "unifymem-mcp"
+path = "src/bin/unifymem-mcp.rs"
+
+[dependencies]
+unifymem-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+reqwest.workspace = true
+rusqlite.workspace = true
+regex.workspace = true
+sha2.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+dirs.workspace = true
+tracing.workspace = true

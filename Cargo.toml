@@ -1,0 +1,45 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/core",
+    "crates/monitor",
+    "crates/adapters",
+    "crates/memory",
+    "crates/gateway",
+]
+
+[workspace.package]
+version = "0.6.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "The private AI brain for your home — local model control plane, unified memory scheduler, multi-Mac cluster, and global context hub for Apple Silicon Macs."
+repository = "https://github.com/Jacquesxu666/UnifyMem"
+homepage = "https://github.com/Jacquesxu666/UnifyMem"
+
+[workspace.dependencies]
+unifymem-core = { path = "crates/core" }
+unifymem-monitor = { path = "crates/monitor" }
+unifymem-adapters = { path = "crates/adapters" }
+unifymem-memory = { path = "crates/memory" }
+
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+thiserror = "2"
+tokio = { version = "1", features = ["full"] }
+async-trait = "0.1"
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls", "stream", "multipart"] }
+axum = "0.8"
+tower-http = { version = "0.6", features = ["cors", "trace"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+dirs = "6"
+futures-util = "0.3"
+bytes = "1"
+uuid = { version = "1", features = ["v4", "serde"] }
+tokio-tungstenite = { version = "0.26", default-features = false, features = ["connect", "rustls-tls-webpki-roots"] }
+keyring = { version = "3", features = ["apple-native"] }
+rusqlite = { version = "0.32", features = ["bundled"] }
+regex = "1"
+sha2 = "0.10"
+chrono = { version = "0.4", features = ["serde"] }

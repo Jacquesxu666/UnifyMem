@@ -1,0 +1,182 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * UnifyMem v0.6 design tokens — Apple / macOS system palette.
+ * RGB channel vars (used with Tailwind opacity modifiers) + plain rgba vars.
+ * Light is the default; `html.dark` switches to the dark appearance.
+ */
+@layer base {
+  :root {
+    color-scheme: light;
+    --c-canvas: 245 245 247;
+    --c-surface: 255 255 255;
+    --c-surface-2: 246 246 248;
+    --c-surface-3: 236 236 240;
+    --c-label: 29 29 31;
+    --c-label-2: 110 110 115;
+    --c-label-3: 160 160 166;
+    --c-accent: 0 122 255;
+    --c-success: 52 199 89;
+    --c-warning: 255 149 0;
+    --c-danger: 255 59 48;
+    --c-purple: 175 82 222;
+    --c-teal: 48 176 199;
+    --c-indigo: 88 86 214;
+
+    --sidebar: rgba(236, 236, 240, 0.78);
+    --fill: rgba(120, 120, 128, 0.1);
+    --fill-2: rgba(120, 120, 128, 0.18);
+    --separator: rgba(0, 0, 0, 0.08);
+    --separator-strong: rgba(0, 0, 0, 0.14);
+
+    --shadow-card: 0 0 0 0.5px rgba(0, 0, 0, 0.05), 0 1px 2px rgba(0, 0, 0, 0.04);
+    --shadow-control: 0 0 0 0.5px rgba(0, 0, 0, 0.08), 0 1px 1.5px rgba(0, 0, 0, 0.08);
+    --shadow-popover: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 12px 32px rgba(0, 0, 0, 0.14);
+    --shadow-sheet: 0 0 0 0.5px rgba(0, 0, 0, 0.12), 0 24px 64px rgba(0, 0, 0, 0.22);
+  }
+
+  html.dark {
+    color-scheme: dark;
+    --c-canvas: 28 28 30;
+    --c-surface: 44 44 46;
+    --c-surface-2: 54 54 56;
+    --c-surface-3: 64 64 68;
+    --c-label: 245 245 247;
+    --c-label-2: 152 152 157;
+    --c-label-3: 108 108 112;
+    --c-accent: 10 132 255;
+    --c-success: 48 209 88;
+    --c-warning: 255 159 10;
+    --c-danger: 255 69 58;
+    --c-purple: 191 90 242;
+    --c-teal: 64 200 224;
+    --c-indigo: 94 92 230;
+
+    --sidebar: rgba(36, 36, 38, 0.82);
+    --fill: rgba(120, 120, 128, 0.2);
+    --fill-2: rgba(120, 120, 128, 0.3);
+    --separator: rgba(255, 255, 255, 0.1);
+    --separator-strong: rgba(255, 255, 255, 0.16);
+
+    --shadow-card: 0 0 0 0.5px rgba(255, 255, 255, 0.06);
+    --shadow-control: 0 0 0 0.5px rgba(255, 255, 255, 0.08), 0 1px 1.5px rgba(0, 0, 0, 0.3);
+    --shadow-popover: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 12px 32px rgba(0, 0, 0, 0.5);
+    --shadow-sheet: 0 0 0 0.5px rgba(255, 255, 255, 0.1), 0 24px 64px rgba(0, 0, 0, 0.6);
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-canvas text-body text-label antialiased;
+    -webkit-font-smoothing: antialiased;
+    overflow: hidden;
+  }
+
+  ::selection {
+    background: rgb(var(--c-accent) / 0.22);
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--c-accent) / 0.6);
+    outline-offset: 1px;
+    border-radius: 6px;
+  }
+
+  button {
+    cursor: default;
+  }
+
+  html.reduce-motion *,
+  html.reduce-motion *::before,
+  html.reduce-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
+
+@layer components {
+  /* Back-compat helpers (pre-v0.6 components). Prefer <Card /> from components/ui. */
+  .surface-card {
+    @apply rounded-card bg-surface shadow-card;
+  }
+
+  .surface-pill {
+    @apply bg-fill text-label;
+  }
+}
+
+@layer utilities {
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* macOS overlay titlebar drag helpers */
+  .drag-region {
+    -webkit-app-region: drag;
+  }
+
+  .no-drag {
+    -webkit-app-region: no-drag;
+  }
+
+  .hairline-b {
+    box-shadow: inset 0 -0.5px 0 var(--separator);
+  }
+}
+
+/* macOS-style range slider (used by memory budget controls) */
+input[type="range"].budget-slider,
+input[type="range"].ui-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: var(--fill-2);
+  outline: none;
+}
+
+input[type="range"].budget-slider::-webkit-slider-thumb,
+input[type="range"].ui-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.18), 0 1px 3px rgba(0, 0, 0, 0.22);
+  transition: transform 120ms ease;
+}
+
+input[type="range"].budget-slider::-webkit-slider-thumb:active,
+input[type="range"].ui-slider::-webkit-slider-thumb:active {
+  transform: scale(1.08);
+}
+
+/* Thin overlay scrollbars */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--fill-2);
+  border: 3px solid transparent;
+  background-clip: content-box;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 128, 0.45);
+  background-clip: content-box;
+}

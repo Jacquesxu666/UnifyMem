@@ -1,0 +1,11 @@
+[package]
+name = "unifymem-monitor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "macOS unified memory telemetry and per-port process RSS monitor for UnifyMem"
+
+[dependencies]
+unifymem-core.workspace = true
+serde.workspace = true
+thiserror.workspace = true

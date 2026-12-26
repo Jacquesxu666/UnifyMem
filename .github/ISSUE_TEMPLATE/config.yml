@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 🔒 Report a security vulnerability
+    url: https://github.com/Jacquesxu666/UnifyMem/security/advisories/new
+    about: Please report security issues privately, never as a public issue.
+  - name: 💬 Questions & discussion
+    url: https://github.com/Jacquesxu666/UnifyMem/discussions
+    about: Ask questions and share setups in GitHub Discussions.
+  - name: 📖 Documentation
+    url: https://github.com/Jacquesxu666/UnifyMem/tree/main/docs
+    about: Architecture, MCP, privacy and release guides.

@@ -1,0 +1,54 @@
+name: Feature request
+description: Suggest an idea or improvement for UnifyMem
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the idea! Check the [roadmap](https://github.com/Jacquesxu666/UnifyMem/blob/main/docs/ROADMAP.md) first — it may already be planned.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What are you trying to do, and what gets in the way today?
+    validations:
+      required: true
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: How would you like UnifyMem to solve it?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Desktop app / UI
+        - Gateway / OpenAI API
+        - Memory / MCP
+        - Models / engines / workers
+        - Multi-Mac cluster
+        - Family / multi-member (v0.7+)
+        - Context sources (calendar, documents, photos, smart home)
+        - iOS / Siri / web access
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: privacy
+    attributes:
+      label: Privacy considerations
+      description: Does this touch personal data, new network surfaces or capture? How should it stay local-first?
+  - type: checkboxes
+    id: contribute
+    attributes:
+      label: Contribution
+      options:
+        - label: I'd be willing to open a pull request for this.

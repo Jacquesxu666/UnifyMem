@@ -1,0 +1,81 @@
+name: Bug report
+description: Something in UnifyMem is broken or behaves unexpectedly
+title: "[Bug]: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! **Security issues must not be reported here** — please follow [SECURITY.md](https://github.com/Jacquesxu666/UnifyMem/blob/main/SECURITY.md).
+        Please remove API keys, personal paths, hostnames and memory contents from logs before pasting.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected instead.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open Models
+        2. Click Load on …
+        3. See error …
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Desktop app / UI
+        - Gateway / OpenAI API
+        - Memory / MCP
+        - Models / engines / workers
+        - Multi-Mac cluster
+        - Playground (speech / image / video)
+        - Install / build / release
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: UnifyMem version
+      placeholder: "0.6.0"
+    validations:
+      required: true
+  - type: input
+    id: macos
+    attributes:
+      label: macOS version and Mac model
+      placeholder: "macOS 15.2, Mac Studio M2 Ultra 128 GB"
+    validations:
+      required: true
+  - type: input
+    id: engines
+    attributes:
+      label: Engines involved
+      placeholder: "Ollama 0.5, LM Studio 0.3 …"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant logs
+      description: Gateway output or `curl http://127.0.0.1:11435/health`. Redact secrets.
+      render: shell
+  - type: textarea
+    id: screenshots
+    attributes:
+      label: Screenshots
+      description: Drag and drop images here if the issue is visual.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and this is not a duplicate.
+          required: true
+        - label: I removed secrets and personal data from this report.
+          required: true

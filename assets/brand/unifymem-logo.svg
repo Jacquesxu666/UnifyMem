@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <!-- macOS Squircle Base -->
+    <linearGradient id="bgGrad" x1="0.15" y1="0.05" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#171E2E"/>
+      <stop offset="48%" stop-color="#0D111A"/>
+      <stop offset="100%" stop-color="#07090E"/>
+    </linearGradient>
+    <radialGradient id="ambientCyan" cx="0.68" cy="0.32" r="0.62">
+      <stop offset="0%" stop-color="#22D3EE" stop-opacity="0.22"/>
+      <stop offset="45%" stop-color="#6366F1" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ambientIndigo" cx="0.28" cy="0.72" r="0.58">
+      <stop offset="0%" stop-color="#6366F1" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#090B10" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rimStroke" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0" stop-opacity="0.45"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.35"/>
+      <stop offset="70%" stop-color="#6366F1" stop-opacity="0.28"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+    <!-- Metallic Elephant Gradients -->
+    <linearGradient id="headMetal" x1="0.2" y1="0" x2="0.85" y2="1">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="38%" stop-color="#CBD5E1"/>
+      <stop offset="72%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#64748B"/>
+    </linearGradient>
+    <linearGradient id="earMetal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#E2E8F0"/>
+      <stop offset="42%" stop-color="#94A3B8"/>
+      <stop offset="100%" stop-color="#475569"/>
+    </linearGradient>
+    <linearGradient id="earFacetGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.90"/>
+    </linearGradient>
+    <linearGradient id="tuskGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="65%" stop-color="#BAE6FD"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <radialGradient id="eyeGlow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0%" stop-color="#E0F2FE"/>
+      <stop offset="45%" stop-color="#22D3EE"/>
+      <stop offset="100%" stop-color="#0284C7"/>
+    </radialGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="10" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="dockShadow" x="-15%" y="-15%" width="130%" height="135%">
+      <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#000000" flood-opacity="0.55"/>
+    </filter>
+    <clipPath id="squircleClip">
+      <rect x="100" y="100" width="824" height="824" rx="185" ry="185"/>
+    </clipPath>
+  </defs>
+
+  <!-- Squircle Container -->
+  <g filter="url(#dockShadow)">
+    <rect x="100" y="100" width="824" height="824" rx="185" ry="185" fill="url(#bgGrad)"/>
+    <g clip-path="url(#squircleClip)">
+      <rect x="100" y="100" width="824" height="824" fill="url(#ambientCyan)"/>
+      <rect x="100" y="100" width="824" height="824" fill="url(#ambientIndigo)"/>
+      <!-- Subtle top specular sweep -->
+      <ellipse cx="512" cy="82" rx="460" ry="155" fill="#FFFFFF" fill-opacity="0.055"/>
+      <!-- Precision inner concentric ring hinting at unified memory pool -->
+      <circle cx="512" cy="512" r="326" fill="none" stroke="#38BDF8" stroke-opacity="0.07" stroke-width="1.5"/>
+      <circle cx="512" cy="512" r="270" fill="none" stroke="#818CF8" stroke-opacity="0.06" stroke-width="1"/>
+    </g>
+    <rect x="101.5" y="101.5" width="821" height="821" rx="183.5" ry="183.5" fill="none" stroke="url(#rimStroke)" stroke-width="3"/>
+  </g>
+
+  <!-- Geometric Elephant Emblem centered inside squircle -->
+  <g transform="translate(152, 166) scale(1.40)">
+    <!-- Ambient drop shadow under elephant -->
+    <g opacity="0.45" transform="translate(0, 8)">
+      <path d="M 224.0 122.0 C 170.0 104.0 108.0 132.0 90.0 194.0 C 74.0 250.0 84.0 316.0 122.0 364.0 C 146.0 394.0 184.0 404.0 208.0 386.0 C 222.0 376.0 222.0 358.0 210.0 342.0 C 186.0 310.0 176.0 258.0 192.0 206.0 C 202.0 174.0 216.0 150.0 228.0 136.0 C 234.0 129.0 232.0 124.0 224.0 122.0 Z" fill="#000000"/>
+      <path d="M 268.0 114.0 C 314.0 92.0 376.0 116.0 398.0 172.0 C 416.0 210.0 416.0 258.0 418.0 294.0 C 420.0 328.0 442.0 344.0 456.0 326.0 C 464.0 316.0 462.0 298.0 450.0 290.0 C 466.0 282.0 484.0 298.0 482.0 326.0 C 480.0 366.0 448.0 398.0 404.0 394.0 C 370.0 390.0 354.0 360.0 356.0 322.0 C 358.0 292.0 348.0 268.0 326.0 266.0 C 316.0 292.0 308.0 326.0 312.0 364.0 C 314.0 382.0 302.0 396.0 282.0 398.0 C 254.0 400.0 234.0 390.0 230.0 372.0 C 220.0 330.0 206.0 272.0 222.0 214.0 C 232.0 174.0 242.0 128.0 268.0 114.0 Z" fill="#000000"/>
+    </g>
+    <!-- Back plane: Ear Shield -->
+    <path d="M 224.0 122.0 C 170.0 104.0 108.0 132.0 90.0 194.0 C 74.0 250.0 84.0 316.0 122.0 364.0 C 146.0 394.0 184.0 404.0 208.0 386.0 C 222.0 376.0 222.0 358.0 210.0 342.0 C 186.0 310.0 176.0 258.0 192.0 206.0 C 202.0 174.0 216.0 150.0 228.0 136.0 C 234.0 129.0 232.0 124.0 224.0 122.0 Z" fill="url(#earMetal)"/>
+    <!-- Iridescent Memory Lane Facet inside Ear -->
+    <path d="M 180.0 156.0 C 146.0 160.0 118.0 190.0 110.0 234.0 C 102.0 278.0 112.0 322.0 138.0 350.0 C 143.0 356.0 150.0 352.0 147.0 344.0 C 128.0 316.0 122.0 278.0 130.0 238.0 C 138.0 200.0 158.0 174.0 184.0 166.0 C 190.0 164.0 188.0 155.0 180.0 156.0 Z" fill="url(#earFacetGrad)" opacity="0.92"/>
+    <!-- Front plane: Noble Head & Sweeping Trunk -->
+    <path d="M 268.0 114.0 C 314.0 92.0 376.0 116.0 398.0 172.0 C 416.0 210.0 416.0 258.0 418.0 294.0 C 420.0 328.0 442.0 344.0 456.0 326.0 C 464.0 316.0 462.0 298.0 450.0 290.0 C 466.0 282.0 484.0 298.0 482.0 326.0 C 480.0 366.0 448.0 398.0 404.0 394.0 C 370.0 390.0 354.0 360.0 356.0 322.0 C 358.0 292.0 348.0 268.0 326.0 266.0 C 316.0 292.0 308.0 326.0 312.0 364.0 C 314.0 382.0 302.0 396.0 282.0 398.0 C 254.0 400.0 234.0 390.0 230.0 372.0 C 220.0 330.0 206.0 272.0 222.0 214.0 C 232.0 174.0 242.0 128.0 268.0 114.0 Z" fill="url(#headMetal)"/>
+    <!-- Crisp Tusk -->
+    <path d="M 316.0 288.0 C 338.0 298.0 358.0 304.0 378.0 302.0 C 364.0 318.0 340.0 326.0 314.0 320.0 C 308.0 318.0 308.0 294.0 316.0 288.0 Z" fill="url(#tuskGrad)"/>
+    <!-- Luminous Eye Node -->
+    <circle cx="340.0" cy="198.0" r="10.5" fill="#090B10"/>
+    <circle cx="340.0" cy="198.0" r="6.5" fill="url(#eyeGlow)" filter="url(#softGlow)"/>
+  </g>
+</svg>

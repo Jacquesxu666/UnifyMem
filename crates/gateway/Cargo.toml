@@ -1,0 +1,38 @@
+[package]
+name = "unifymem-gateway"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Local OpenAI-compatible Axum gateway and unified control plane API for UnifyMem"
+
+[lib]
+name = "unifymem_gateway"
+path = "src/lib.rs"
+
+[[bin]]
+name = "unifymem-gateway"
+path = "src/main.rs"
+
+[dependencies]
+unifymem-core.workspace = true
+unifymem-monitor.workspace = true
+unifymem-adapters.workspace = true
+unifymem-memory.workspace = true
+axum.workspace = true
+base64 = "0.22"
+bytes.workspace = true
+dirs.workspace = true
+futures-util.workspace = true
+reqwest.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tower-http.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+
+[dev-dependencies]
+async-trait.workspace = true
+tower = { version = "0.5", features = ["util"] }

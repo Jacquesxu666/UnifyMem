@@ -1,0 +1,25 @@
+# Rust build artifacts
+/target/
+/apps/desktop/src-tauri/target/
+**/*.rs.bk
+
+# Node / frontend
+node_modules/
+/apps/desktop/dist/
+.pnpm-store/
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Local secrets & runtime configs
+.env
+.env.*
+*.local
+unifymem.local.toml
+*.log
+
+# Compiled helpers & release bundles (built by tools/unifymem-ocr/build.sh / tauri build)
+/tools/unifymem-ocr/bin/
+*.dmg
