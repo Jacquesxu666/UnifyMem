@@ -6,6 +6,7 @@
 # Node / frontend
 node_modules/
 /apps/desktop/dist/
+/apps/web/dist/
 .pnpm-store/
 
 # OS / editor
@@ -16,6 +17,7 @@ node_modules/
 # Local secrets & runtime configs
 .env
 .env.*
+!.env.example
 *.local
 unifymem.local.toml
 *.log
